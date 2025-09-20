@@ -1,0 +1,27 @@
+package constants
+
+const (
+	ENV_MODE_DEV  = "dev"
+	ENV_MODE_PROD = "prod"
+)
+
+const (
+	ENV_APP_MODE         = "APP_ENV"
+	ENV_APP_NAME         = "APP_NAME"
+	ENV_APP_PORT         = "APP_PORT"
+	ENV_APP_BASE_PATH    = "APP_BASE_PATH"
+	ENV_APP_PREFORK      = "APP_PREFORK"
+	ENV_APP_PROJECT_CODE = "APP_PROJECT_CODE"
+	ENV_APP_SERVICE_CODE = "APP_SERVICE_CODE"
+	ENV_APP_API_KEY      = "APP_API_KEY"
+	ENV_DB_KEY           = "DB_KEY"
+	ENV_DB_HOST          = "DB_HOST"
+	ENV_DB_PORT          = "DB_PORT"
+	ENV_DB_NAME          = "DB_NAME"
+	ENV_DB_USER          = "DB_USER"
+	ENV_DB_PASS          = "DB_PASS"
+	ENV_DB_POOL_IDLE     = "DB_POOL_IDLE"
+	ENV_DB_POOL_MAX      = "DB_POOL_MAX"
+	ENV_DB_POOL_LIFETIME = "DB_POOL_LIFETIME"
+	ENV_DB_LOG_LEVEL     = "DB_LOG_LEVEL"
+)

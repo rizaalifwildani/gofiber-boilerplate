@@ -1,0 +1,197 @@
+basePath: /ze-partner-svc
+definitions:
+  request.CreatePartnerRequest:
+    properties:
+      address:
+        type: string
+      code:
+        type: string
+      credential:
+        $ref: '#/definitions/request.CredentialRequest'
+      email:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+    type: object
+  request.CredentialRequest:
+    properties:
+      publicKey:
+        type: string
+    type: object
+  request.UpdatePartnerRequest:
+    properties:
+      address:
+        type: string
+      credential:
+        $ref: '#/definitions/request.CredentialRequest'
+      email:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+    type: object
+host: localhost:8101
+info:
+  contact: {}
+  description: This service provides partner management features.
+  license:
+    name: MIT
+    url: http://opensource.org/licenses/MIT
+  title: ZE Partner SVC API
+  version: "1.0"
+paths:
+  /healthcheck:
+    get:
+      consumes:
+      - application/json
+      description: get health check
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      summary: Show Health Check
+      tags:
+      - healthcheck
+  /v1.0/partners:
+    post:
+      consumes:
+      - application/json
+      description: Create a new partner
+      parameters:
+      - description: Trace ID
+        in: header
+        name: X-Trace-ID
+        type: string
+      - description: Partner Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreatePartnerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            properties:
+              data:
+                properties:
+                  id:
+                    type: string
+                type: object
+              meta:
+                properties:
+                  responseCode:
+                    type: string
+                  responseMessage:
+                    type: string
+                type: object
+            type: object
+        "401":
+          description: Failed
+          schema:
+            properties:
+              data:
+                properties:
+                  errors:
+                    type: string
+                type: object
+              meta:
+                properties:
+                  responseCode:
+                    type: string
+                  responseMessage:
+                    type: string
+                type: object
+            type: object
+        "409":
+          description: Conflict
+        "422":
+          description: Unprocessable Entity
+        "500":
+          description: Internal Server Error
+      security:
+      - ApiKeyAuth: []
+      summary: Add New Partner
+      tags:
+      - Partner v1.0
+  /v1.0/partners/{id}:
+    patch:
+      consumes:
+      - application/json
+      description: Update a partner
+      parameters:
+      - description: Partner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Trace ID
+        in: header
+        name: X-Trace-ID
+        type: string
+      - description: Partner Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.UpdatePartnerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            properties:
+              data:
+                properties:
+                  id:
+                    type: string
+                type: object
+              meta:
+                properties:
+                  responseCode:
+                    type: string
+                  responseMessage:
+                    type: string
+                type: object
+            type: object
+        "401":
+          description: Failed
+          schema:
+            properties:
+              data:
+                properties:
+                  errors:
+                    type: string
+                type: object
+              meta:
+                properties:
+                  responseCode:
+                    type: string
+                  responseMessage:
+                    type: string
+                type: object
+            type: object
+        "409":
+          description: Conflict
+        "422":
+          description: Unprocessable Entity
+        "500":
+          description: Internal Server Error
+      security:
+      - ApiKeyAuth: []
+      summary: Edit Partner
+      tags:
+      - Partner v1.0
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: X-Api-Key
+    type: apiKey
+swagger: "2.0"
